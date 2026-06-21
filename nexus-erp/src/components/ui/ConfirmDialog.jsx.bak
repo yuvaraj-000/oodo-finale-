@@ -1,0 +1,32 @@
+import Icon from './Icon';
+
+export default function ConfirmDialog({ open, onClose, onConfirm, title, message, confirmLabel = 'Delete', danger = true }) {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative bg-surface-container-lowest rounded-xl border border-outline-variant shadow-xl w-full max-w-md p-lg">
+        <div className="flex items-start gap-4">
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${danger ? 'bg-error-container text-error' : 'bg-primary-container/10 text-primary'}`}>
+            <Icon name={danger ? 'warning' : 'help'} />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">{title}</h3>
+            <p className="text-body-md text-on-surface-variant">{message}</p>
+          </div>
+        </div>
+        <div className="flex justify-end gap-3 mt-lg">
+          <button onClick={onClose} className="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+            Cancel
+          </button>
+          <button
+            onClick={() => { onConfirm(); onClose(); }}
+            className={`px-4 py-2 rounded-lg font-label-md text-label-md transition-colors ${danger ? 'bg-error text-on-error hover:brightness-95' : 'bg-primary text-on-primary hover:brightness-95'}`}
+          >
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

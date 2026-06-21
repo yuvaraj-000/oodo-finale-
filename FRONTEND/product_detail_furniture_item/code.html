@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FurniCore ERP - Product Detail View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#b75b00",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#fefcff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "primary-container": "#2170e4",
+                        "primary": "#0058be",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#727785",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary": "#565e74",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#5c647a",
+                        "on-surface-variant": "#424754",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary": "#924700",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-container": "#dae2fd",
+                        "surface-tint": "#005ac2",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#004395",
+                        "inverse-primary": "#adc6ff",
+                        "on-primary-fixed": "#001a42",
+                        "outline-variant": "#c2c6d6",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "sidebar-width": "260px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "max-content-width": "1440px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Navigation Drawer (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-[#0f172a] flex flex-col py-6 overflow-y-auto z-50">
+<div class="px-6 mb-10">
+<span class="font-headline-md text-headline-md font-bold text-white tracking-tight">FURNICORE ERP</span>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-fixed-dim/10 text-white border-l-4 border-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chair">chair</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Purchase</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-label-md text-label-md">Manufacturing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-md text-label-md">BoM</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed/70 hover:text-white hover:bg-secondary-fixed-dim/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- Top App Bar (Shared Component) -->
+<header class="flex items-center justify-between px-lg py-sm sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Product Details</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 text-body-md w-64 focus:ring-2 focus:ring-primary focus:outline-none transition-all" placeholder="Search (Ctrl + K)" type="text"/>
+<span class="absolute right-3 top-2.5 text-xs text-outline font-data-mono">⌘K</span>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full relative transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">JD</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-lg max-w-7xl mx-auto w-full">
+<!-- Contextual Actions & Navigation -->
+<div class="flex items-center justify-between mb-xl">
+<button class="flex items-center gap-2 text-primary font-semibold hover:underline transition-all">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Products</span>
+</button>
+<div class="flex items-center gap-sm">
+<button class="px-4 py-2 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">Logs</span>
+</button>
+<button class="px-4 py-2 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span class="font-label-md text-label-md">Archive</span>
+</button>
+<button class="px-4 py-2 flex items-center gap-2 text-error hover:bg-error-container/50 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="font-label-md text-label-md">Delete</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+<button class="px-6 py-2 bg-primary text-white rounded-lg hover:shadow-lg hover:opacity-90 transition-all font-semibold">
+                        Save Changes
+                    </button>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Left Column: Primary Details -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Basic Details Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Basic Details</h2>
+<span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                Active
+                            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Product Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="Nordic Oak Coffee Table"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">SKU ID</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-data-mono focus:border-primary outline-none transition-all" type="text" value="TBL-NRD-OAK-001"/>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Selling Price (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-2.5 text-outline-variant">$</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg pl-8 pr-4 py-2.5 focus:border-primary outline-none transition-all" type="number" value="450.00"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Status</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 appearance-none focus:border-primary outline-none transition-all">
+<option selected="">Published</option>
+<option>Draft</option>
+<option>Discontinued</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Procurement Rules Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-6">Procurement Rules</h2>
+<div class="space-y-6">
+<label class="flex items-center gap-3 p-4 bg-surface rounded-lg border border-outline-variant/50 cursor-pointer hover:border-primary transition-all">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Procure On Demand (MTO)</p>
+<p class="text-xs text-on-surface-variant">Automatically trigger procurement when a sale is confirmed.</p>
+</div>
+</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Procurement Method</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 appearance-none focus:border-primary outline-none transition-all" id="procurement_method" onchange="toggleProcurementFields()">
+<option selected="" value="purchase">Purchase</option>
+<option value="manufacturing">Manufacturing</option>
+</select>
+</div>
+<div class="transition-all duration-300" id="purchase_fields">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Primary Vendor</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 appearance-none focus:border-primary outline-none transition-all">
+<option>Timber Solutions Inc.</option>
+<option>Global Woods Co.</option>
+<option>Nordic Supply Chain</option>
+</select>
+</div>
+<div class="hidden transition-all duration-300" id="manufacturing_fields">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Bill of Materials (BoM)</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 appearance-none focus:border-primary outline-none transition-all">
+<option>BoM-CT-OAK-01 (Ver 2.0)</option>
+<option>BoM-CT-OAK-02 (Experimental)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Stats & Meta -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Inventory Status Card -->
+<section class="bg-inverse-surface text-white rounded-xl p-lg overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[80px]" data-icon="inventory_2">inventory_2</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm mb-6 relative z-10">Inventory Status</h2>
+<div class="space-y-4 relative z-10">
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="warehouse">warehouse</span>
+<span class="font-label-md text-label-md">On Hand</span>
+</div>
+<span class="font-data-mono text-xl font-bold">124</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="bookmark">bookmark</span>
+<span class="font-label-md text-label-md">Reserved</span>
+</div>
+<span class="font-data-mono text-xl font-bold text-tertiary-fixed-dim">42</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-primary-container rounded-lg border border-primary/50 shadow-inner">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-label-md text-label-md">Free To Use</span>
+</div>
+<span class="font-data-mono text-2xl font-bold">82</span>
+</div>
+</div>
+</section>
+<!-- Product Image / Visual Identity -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="h-64 w-full bg-surface-container relative group">
+<img class="w-full h-full object-cover" data-alt="A professional product photography shot of a minimalist Nordic Oak Coffee Table in a bright, modern living room. The lighting is soft and natural, emphasizing the light wood grain and clean geometric lines. The aesthetic is high-end, corporate, and sterile, matching a furniture manufacturing enterprise's ERP system visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLylbsF7BgFV3049rCeHYShpsoBBQxKSXTQjoV3Sa4iI8GFMEmL-rfVdPq7QUnMHEY3lCwhM-bvEb9XdAYOQEeBg3-0HkH1QswAJ_eIRVJifvHj6CLKfM5Axe3loq4SWEfjiFwMX9T0WKQQ3mpFZavG6lfYImFcqvG1-GJa_sAIEZMdE8wF2Ms9TfCvFs2ilML2qvGggbAiVjERKYlEWr8cf_ONHz7vcCxIfdL-JGUfwwvdASj_T80AtDu1dm7tojrWhayORNE-3g"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<button class="p-3 bg-white rounded-full text-on-surface shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-3 bg-white rounded-full text-on-surface shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-lg">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-2">Category</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-xs font-semibold text-on-secondary-container">Living Room</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-xs font-semibold text-on-secondary-container">Wooden Furniture</span>
+<button class="p-1 hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-xs" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Bottom Log/History (Condensed Table) -->
+<section class="mt-xl bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Activity</h2>
+<button class="text-primary font-bold text-xs hover:underline">View All Logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left border-b border-outline-variant bg-surface-container-low">
+<th class="p-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Date</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">User</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Action</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Change</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-3 font-data-mono text-xs">2023-10-24 14:22</td>
+<td class="p-3 text-body-md font-semibold text-on-surface">John Doe</td>
+<td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs">Update</span></td>
+<td class="p-3 text-xs text-on-surface-variant">Adjusted 'On Hand' quantity from 120 to 124.</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-3 font-data-mono text-xs">2023-10-22 09:15</td>
+<td class="p-3 text-body-md font-semibold text-on-surface">Sarah Smith</td>
+<td class="p-3"><span class="px-2 py-0.5 bg-orange-100 text-orange-700 rounded text-xs">Rule Change</span></td>
+<td class="p-3 text-xs text-on-surface-variant">Changed procurement from 'Manufacturing' to 'Purchase'.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-auto py-6 px-lg border-t border-outline-variant text-center">
+<p class="text-xs text-on-surface-variant font-medium">© 2023 FurniCore Systems ERP • Factory Node Alpha • System Status: <span class="text-green-600 font-bold">Operational</span></p>
+</footer>
+</main>
+<script>
+        function toggleProcurementFields() {
+            const method = document.getElementById('procurement_method').value;
+            const purchaseFields = document.getElementById('purchase_fields');
+            const mfgFields = document.getElementById('manufacturing_fields');
+            
+            if (method === 'purchase') {
+                purchaseFields.classList.remove('hidden');
+                mfgFields.classList.add('hidden');
+            } else {
+                purchaseFields.classList.add('hidden');
+                mfgFields.classList.remove('hidden');
+            }
+        }
+
+        // Keyboard Shortcut simulation
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[placeholder*="Search"]').focus();
+            }
+        });
+
+        // Initialize view
+        window.onload = toggleProcurementFields;
+    </script>
+</body></html>

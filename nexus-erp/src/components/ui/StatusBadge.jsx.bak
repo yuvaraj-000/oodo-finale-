@@ -1,0 +1,22 @@
+const STATUS_STYLES = {
+  Draft: 'bg-secondary-container text-on-secondary-container',
+  Confirmed: 'bg-primary-container/10 text-primary',
+  'In Progress': 'bg-blue-500/10 text-blue-600',
+  'In Stock': 'bg-green-100 text-green-700',
+  'Low Stock': 'bg-error-container text-on-error-container',
+  Delivered: 'bg-green-100 text-green-700',
+  Received: 'bg-green-100 text-green-700',
+  'Partially Delivered': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+  'Partially Received': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+  Completed: 'bg-green-100 text-green-700',
+  Active: 'bg-green-100 text-green-700',
+  Inactive: 'bg-secondary-container text-on-secondary-container',
+  info: 'bg-primary-container/10 text-primary',
+  warning: 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+  error: 'bg-error-container text-on-error-container',
+};
+
+export default function StatusBadge({ status }) {
+  const style = STATUS_STYLES[status] || 'bg-surface-variant text-on-surface-variant';
+  return <span className={`status-badge ${style}`}>{status}</span>;
+}
